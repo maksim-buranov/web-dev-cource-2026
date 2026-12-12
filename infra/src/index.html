@@ -1,27 +1,81 @@
-<html>
-    <head>
-        <title>форма авторизации</title>
-        <link rel="stylesheet" href="./styles.css">
-        <script src=".index.js"></script>
-        </script>
-    </head>
-    <body>
-        <header>шапка</header>
-        <main class="main">
-            <div class="card">
-            <h4>войти с помощью кнопок</h4>
-            <button>войти через google</button>
-            <button>войти через Яндекс</button>
-            <h4>войти, используя пароль</h4>
-            <input type="email" placeholder="введите email">
-            <input type="password" placeholder="введите пароль">
-            <div>
-                <input type="checkbox"><label>запомнить пароль</label>
-            </div> 
-            <button>войти</button>
-            </div>
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Форма авторизации</title>
+    <link rel="stylesheet" href="./styles.css" />
+    <script type="module" src="./index.ts"></script>
+  </head>
+  <body>
+    <!-- Пропуск навигации для пользователей клавиатуры и скринридеров -->
+    <a class="skip-link" href="#email">Перейти к форме входа</a>
 
-        </main>
-        <footer>подвал</footer>
-    </body>
+    <header class="site-header">
+      <p class="logo">dodopizza</p>
+    </header>
+
+    <main class="main" id="main">
+      <section class="card" id="login-card" aria-labelledby="login-title">
+        <h1 id="login-title">Вход в аккаунт</h1>
+
+        <h2 id="social-title">Войти с помощью соцсетей</h2>
+        <div class="social" role="group" aria-labelledby="social-title">
+          <button type="button" class="btn btn--social" data-provider="google">
+            <span aria-hidden="true">G</span> Войти через Google
+          </button>
+          <button type="button" class="btn btn--social" data-provider="yandex">
+            <span aria-hidden="true">Я</span> Войти через Яндекс
+          </button>
+        </div>
+
+        <h2 id="password-title">Войти, используя пароль</h2>
+        <form id="login-form" class="login-form" aria-labelledby="password-title" novalidate>
+          <label for="email">Email</label>
+          <input
+            id="email"
+            name="email"
+            type="email"
+            placeholder="введите email"
+            autocomplete="email"
+            required
+            aria-describedby="email-hint"
+          />
+          <small id="email-hint" class="hint">Например: name@example.com</small>
+
+          <label for="password">Пароль</label>
+          <input
+            id="password"
+            name="password"
+            type="password"
+            placeholder="введите пароль"
+            autocomplete="current-password"
+            required
+            minlength="8"
+            aria-describedby="password-hint"
+          />
+          <small id="password-hint" class="hint">Не короче 8 символов, хотя бы одна цифра</small>
+
+          <div class="checkbox">
+            <input id="remember" name="remember" type="checkbox" />
+            <label for="remember">Сохранять сессию</label>
+          </div>
+
+          <button type="submit" class="btn btn--primary" id="submit-btn">Войти</button>
+          <p id="message" class="message" role="status" aria-live="polite"></p>
+        </form>
+
+        <div id="welcome" class="welcome" hidden>
+          <p>Вы вошли как <strong id="welcome-email"></strong></p>
+          <button type="button" class="btn" id="logout-btn">Выйти</button>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>© 2026, г. Пермь</p>
+    </footer>
+
+    <div class="snow" id="snow" aria-hidden="true"></div>
+  </body>
 </html>

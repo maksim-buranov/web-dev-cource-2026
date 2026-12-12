@@ -1,31 +1,401 @@
-header {
-    background-color: cadetblue;
-    position:sticky;
-    top: 0;
+/* Сброс и базовые стили (селекторы по тегу) */
+* {
+  box-sizing: border-box;
 }
-body{display: flex;
-flex-direction: column;
-margin:0;}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  font-family: Arial, sans-serif;
+  font-size: 14px;
+  line-height: 1.4;
+  color: #222;
+  background: linear-gradient(135deg, #e8f0fd, #f5f5f5, #fdeee8);
+  background-size: 300% 300%;
+  animation: bg-move 15s ease infinite;
+}
+
+h1,
+h2,
+p,
+small {
+  margin: 0;
+}
+
+h1 {
+  font-size: 22px;
+  font-weight: bold;
+  color: #222;
+  text-align: center;
+}
+
+h2 {
+  margin-top: 8px;
+  font-size: 15px;
+  font-weight: normal;
+  color: #555;
+}
+
+p {
+  font-size: 14px;
+}
+
+small {
+  font-size: 12px;
+}
+
+label {
+  font-size: 14px;
+  color: #333;
+}
+
+input {
+  padding: 10px;
+  border: 1px solid #aaa;
+  border-radius: 4px;
+  font: inherit;
+  color: inherit;
+  background-color: #fff;
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s;
+}
+
+button {
+  font: inherit;
+}
+
+/* Шапка и подвал */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  padding: 16px 24px;
+  background-color: #2a6fdb;
+  color: #fff;
+}
+
+.logo {
+  font-size: 20px;
+  font-weight: bold;
+}
+
+.site-footer {
+  padding: 12px;
+  text-align: center;
+  font-size: 12px;
+  color: #666;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 8px;
+  z-index: 3;
+  padding: 8px 12px;
+  background: #fff;
+  color: #2a6fdb;
+}
+
+.skip-link:focus {
+  left: 8px;
+}
+
+/* Раскладка (селекторы по классу) */
 .main {
-    height: 100%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
 }
-.card{
-    border: solid 1px black;
-    border-radius: 8px;
-    padding: 10px;
-    display: flex;
-    flex-direction: column;
-    width: 50%;
-    gap: 8px;
+
+.card {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 380px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  background-color: #fff;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+  animation: appear 0.4s ease;
 }
-h4
-{
-    margin: 0;
+
+.social {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
 }
-footer{
-    position:sticky;
-    bottom:0;
+
+.checkbox {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.hint {
+  margin-top: -6px;
+  color: #777;
+}
+
+/* Кнопки */
+.btn {
+  position: relative;
+  padding: 10px;
+  border: 1px solid #2a6fdb;
+  border-radius: 4px;
+  background-color: #fff;
+  color: #2a6fdb;
+  cursor: pointer;
+  transition:
+    background-color 0.2s,
+    color 0.2s,
+    transform 0.1s;
+}
+
+.btn:active {
+  transform: scale(0.98);
+}
+
+.btn--primary {
+  background-color: #2a6fdb;
+  color: #fff;
+}
+
+.btn--social span {
+  display: inline-block;
+  width: 18px;
+  font-weight: bold;
+}
+
+/* Состояние загрузки после нажатия «Войти» */
+.btn.loading {
+  color: transparent;
+  pointer-events: none;
+}
+
+.btn.loading::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 16px;
+  height: 16px;
+  margin: -8px 0 0 -8px;
+  border: 2px solid #fff;
+  border-top-color: transparent;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+}
+
+/* Селекторы по атрибуту */
+input[type='email']:focus,
+input[type='password']:focus {
+  outline: none;
+  border-color: #2a6fdb;
+  box-shadow: 0 0 0 2px rgba(42, 111, 219, 0.25);
+}
+
+input[type='checkbox'] {
+  width: 16px;
+  height: 16px;
+  accent-color: #2a6fdb;
+  cursor: pointer;
+}
+
+button[data-provider='google']:hover {
+  border-color: #db4437;
+  color: #db4437;
+}
+
+button[data-provider='yandex']:hover {
+  border-color: #fc3f1d;
+  color: #fc3f1d;
+}
+
+/* Псевдоклассы */
+.btn:hover {
+  background-color: #e8f0fd;
+}
+
+.btn--primary:hover {
+  background-color: #1c55b0;
+}
+
+.btn:focus-visible,
+input[type='checkbox']:focus-visible {
+  outline: 2px solid #222;
+  outline-offset: 2px;
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.social .btn:first-child {
+  margin-top: 2px;
+}
+
+/* Селекторы по идентификатору */
+#login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+#message {
+  min-height: 18px;
+  text-align: center;
+  color: #d11124;
+}
+
+#message.success {
+  color: #1a7f37;
+}
+
+#welcome {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  text-align: center;
+}
+
+#login-form[hidden],
+#welcome[hidden] {
+  display: none;
+}
+
+/* После входа прячем способы входа */
+.logged-in h2,
+.logged-in .social {
+  display: none;
+}
+
+/* Подсветка ошибки + «дрожание» */
+input.error {
+  border-color: #d11124;
+  animation: shake 0.4s;
+}
+
+/* Снежинки на фоне */
+.snow {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.snowflake {
+  position: absolute;
+  top: -20px;
+  color: #9cc0f5;
+  animation: fall linear forwards;
+}
+
+/* Keyframes */
+@keyframes shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(-6px);
+  }
+  75% {
+    transform: translateX(6px);
+  }
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes bg-move {
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(110vh) rotate(360deg);
+  }
+}
+
+/* Адаптивность */
+/* Планшеты и небольшие ноутбуки */
+@media (max-width: 768px) {
+  .site-header {
+    padding: 12px 16px;
+  }
+
+  .card {
+    max-width: 420px;
+  }
+}
+
+/* Телефоны */
+@media (max-width: 480px) {
+  .main {
+    align-items: flex-start;
+    padding: 0;
+  }
+
+  .card {
+    max-width: none;
+    padding: 16px;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  h1 {
+    font-size: 20px;
+  }
+
+  input,
+  .btn {
+    padding: 12px; /* крупнее зона нажатия пальцем */
+    font-size: 16px; /* iOS не зумит поле при фокусе */
+  }
+}
+
+/* Пользователям, отключившим анимации в системе */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .snow {
+    display: none;
+  }
 }

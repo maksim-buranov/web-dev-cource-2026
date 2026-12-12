@@ -1,0 +1,9 @@
+{
+  // Конфиги инструментов (vite, eslint) выполняются в Node, а не в браузере
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "lib": ["ES2023"],
+    "types": ["node"]
+  },
+  "include": ["vite.config.ts", "eslint.config.mts"]
+}
